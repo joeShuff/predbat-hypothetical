@@ -654,6 +654,12 @@ class TariffSavingsPlugin(_PredBatPluginBase):
             self.log("TariffSavings: Web component unavailable")
             return
         web_component.register_endpoint("/tariff_savings", self.web_page, "GET")
+        web_component.register_page(
+            "tariff_savings",
+            "Tariff Savings",
+            "/tariff_savings",
+            icon="chart-line",
+        )
         web_component.register_endpoint("/api/tariff_savings", self.web_api, "GET")
         web_component.register_endpoint("/api/tariff_savings/run", self.web_run_now, "GET")
         web_component.register_endpoint("/api/tariff_savings/run_all", self.web_run_all, "GET")
