@@ -653,7 +653,13 @@ class TariffSavingsPlugin(_PredBatPluginBase):
         if not web_component:
             self.log("TariffSavings: Web component unavailable")
             return
-        web_component.register_endpoint("/tariff_savings", self.web_page, "GET")
+        web_component.register_page(
+            "tariff_savings",
+            "Tariff Savings",
+            "/tariff_savings",
+            handler=self.web_page,
+            icon="chart-line",
+        )
         web_component.register_endpoint("/api/tariff_savings", self.web_api, "GET")
         web_component.register_endpoint("/api/tariff_savings/run", self.web_run_now, "GET")
         web_component.register_endpoint("/api/tariff_savings/run_all", self.web_run_all, "GET")
@@ -916,22 +922,15 @@ class TariffSavingsPlugin(_PredBatPluginBase):
             for key, name in sorted(tariff_ids.items())
         )
 
-        html = """<!doctype html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Predbat Tariff Savings</title>
+        html = """<section class="tariff-savings-page">
 <style>
-body{{font-family:system-ui,sans-serif;margin:20px;max-width:1100px}}
-.controls{{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}}
-.card{{display:inline-block;min-width:180px;padding:16px;margin:4px;border:1px solid #ccc;border-radius:8px}}
-.value{{font-size:1.6em;font-weight:600}}
-table{{border-collapse:collapse;width:100%}}th,td{{padding:7px;border-bottom:1px solid #ddd;text-align:right}}
-th:first-child,td:first-child{{text-align:left}}
+.tariff-savings-page{{font-family:system-ui,sans-serif;margin:20px auto;max-width:1100px}}
+.tariff-savings-page .controls{{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}}
+.tariff-savings-page .card{{display:inline-block;min-width:180px;padding:16px;margin:4px;border:1px solid #ccc;border-radius:8px}}
+.tariff-savings-page .value{{font-size:1.6em;font-weight:600}}
+.tariff-savings-page table{{border-collapse:collapse;width:100%}}.tariff-savings-page th,.tariff-savings-page td{{padding:7px;border-bottom:1px solid #ddd;text-align:right}}
+.tariff-savings-page th:first-child,.tariff-savings-page td:first-child{{text-align:left}}
 </style>
-</head>
-<body>
 <h1>Tariff Savings</h1>
 <p>Historical cost of your actual house load without solar/battery, compared
 with Predbat's actual net energy cost. Standing charge is excluded.</p>
@@ -952,7 +951,7 @@ async function loadData(){{
  const e=document.getElementById('end').value;
  const p=new URLSearchParams({{tariff:t}});
  if(s)p.set('start',s); if(e)p.set('end',e);
- const d=await fetch('/api/tariff_savings?'+p).then(r=>r.json());
+ const d=await fetch('./api/tariff_savings?'+p).then(r=>r.json());
  const x=d.summary||{{}};
  const gbp=v=>(Number(v||0)/100).toLocaleString('en-GB',{{style:'currency',currency:'GBP'}});
  document.getElementById('cards').innerHTML =
@@ -967,8 +966,7 @@ async function loadData(){{
 }}
 loadData();
 </script>
-</body>
-</html>""".format(options)
+</section>""".format(options)
         return web.Response(text=html, content_type="text/html")
 
     def shutdown(self):
