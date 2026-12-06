@@ -951,7 +951,7 @@ async function loadData(){{
  const e=document.getElementById('end').value;
  const p=new URLSearchParams({{tariff:t}});
  if(s)p.set('start',s); if(e)p.set('end',e);
- const d=await fetch('../api/tariff_savings?'+p).then(r=>r.json());
+ const d=await fetch('./api/tariff_savings?'+p).then(r=>r.json());
  const x=d.summary||{{}};
  const gbp=v=>(Number(v||0)/100).toLocaleString('en-GB',{{style:'currency',currency:'GBP'}});
  document.getElementById('cards').innerHTML =
