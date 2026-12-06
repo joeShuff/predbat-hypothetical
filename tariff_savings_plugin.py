@@ -928,7 +928,7 @@ class TariffSavingsPlugin(_PredBatPluginBase):
 .tariff-savings-page .controls{{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}}
 .tariff-savings-page .card{{display:inline-block;min-width:180px;padding:16px;margin:4px;border:1px solid #ccc;border-radius:8px}}
 .tariff-savings-page .value{{font-size:1.6em;font-weight:600}}
-.tariff-savings-page table.tariff-savings-page table{{border-collapse:collapse;width:100%}}.tariff-savings-page th,.tariff-savings-page td{{padding:7px;border-bottom:1px solid #ddd;text-align:right}}
+.tariff-savings-page table{{border-collapse:collapse;width:100%}}.tariff-savings-page th,.tariff-savings-page td{{padding:7px;border-bottom:1px solid #ddd;text-align:right}}
 .tariff-savings-page th:first-child,.tariff-savings-page td:first-child{{text-align:left}}
 </style>
 <h1>Tariff Savings</h1>
