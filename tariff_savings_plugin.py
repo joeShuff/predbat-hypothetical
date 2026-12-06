@@ -925,10 +925,10 @@ class TariffSavingsPlugin(_PredBatPluginBase):
         html = """<section class="tariff-savings-page">
 <style>
 .tariff-savings-page{{font-family:system-ui,sans-serif;margin:20px auto;max-width:1100px}}
-.controls{{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}}
-.card{{display:inline-block;min-width:180px;padding:16px;margin:4px;border:1px solid #ccc;border-radius:8px}}
-.value{{font-size:1.6em;font-weight:600}}
-table{{border-collapse:collapse;width:100%}}th,td{{padding:7px;border-bottom:1px solid #ddd;text-align:right}}
+.tariff-savings-page .controls{{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}}
+.tariff-savings-page .card{{display:inline-block;min-width:180px;padding:16px;margin:4px;border:1px solid #ccc;border-radius:8px}}
+.tariff-savings-page .value{{font-size:1.6em;font-weight:600}}
+.tariff-savings-page table{{border-collapse:collapse;width:100%}}th,td{{padding:7px;border-bottom:1px solid #ddd;text-align:right}}
 th:first-child,td:first-child{{text-align:left}}
 </style>
 </head>
