@@ -135,3 +135,12 @@ It does, however, use Predbat's existing historical load/rate data to process th
 ## Current implementation note
 
 The plugin stores the tariff rates used on each day. This is important: if a tariff configuration changes in the future, old calculations remain auditable against the rates that were actually used when the day was processed.
+
+
+Plugin pages should use Predbat's ingress-aware API helper for browser requests:
+
+```javascript
+fetch(predbat.api("tariff_savings"))
+```
+
+Avoid relative `./api/...` and hard-coded `/api/...` URLs so the page works in both classic and modern interfaces, including Home Assistant ingress.
