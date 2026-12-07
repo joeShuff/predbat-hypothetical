@@ -1,5 +1,6 @@
 """Small unit tests for the Predbat tariff savings plugin."""
 
+import asyncio
 import sys
 import unittest
 from datetime import datetime
@@ -32,6 +33,12 @@ class TariffSavingsTests(unittest.TestCase):
     def setUp(self):
         self.pb = MockPredbat()
         self.plugin = TariffSavingsPlugin(self.pb)
+
+    def test_web_page_uses_predbat_api_helper(self):
+        self.plugin.history = {"version": 1, "days": {}}
+        response = asyncio.run(self.plugin.web_page(None))
+        self.assertIn("fetch(predbat.api('tariff_savings?'+p))", response.text)
+        self.assertNotIn("fetch('./api/", response.text)
 
     def test_internal_load_is_grouped_into_48_half_hours(self):
         # 0.1 kWh/min for a full 24-hour day.
